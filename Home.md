@@ -22,6 +22,8 @@ example
 ###### Two method to use Privatebin_PHP
 * first method
 ```php
+use Cyvax\PrivatebinPHP;
+
 $private =new PrivatebinPHP();
 $private->set_url("https://privatebin.net/");
 $private->set_expire("5min");
@@ -36,6 +38,8 @@ $posted = $private->encode_and_post();
 
 * second method
 ```php
+use Cyvax\PrivatebinPHP;
+
 $private =new PrivatebinPHP(array(
     "url" => "https://privatebin.net/",
     "text" => "Because ignorance is bliss!",
