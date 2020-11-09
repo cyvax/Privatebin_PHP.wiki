@@ -131,6 +131,7 @@ options for PrivatebinPHP:
   "expire": "1day",
   "discussion": false,
   "burn": false,
-  "text": ""
+  "text": "",
+  "debug": false,
 }
 ```
