@@ -12,6 +12,7 @@ use Cyvax\Clients\PrivatebinSnakeCase;
 
 > [!NOTE]
 > **Backward-compatibility alias** - `\Cyvax\PrivatebinPHP` is an alias for this class.
+> 
 > Code written against the original library continues to work without changes.
 
 ---
