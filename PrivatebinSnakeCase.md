@@ -10,7 +10,7 @@ Use this client if you prefer snake\_case naming or need the `\Cyvax\PrivatebinP
 use Cyvax\Clients\PrivatebinSnakeCase;
 ```
 
-> [!INFO]
+> [!NOTE]
 > **Backward-compatibility alias** - `\Cyvax\PrivatebinPHP` is an alias for this class.
 > Code written against the original library continues to work without changes.
 
