@@ -95,3 +95,60 @@ use Cyvax\Clients\Privatebin;
 // Custom encryptor
 $client = new Privatebin([], null, new MyEncryptor());
 ```
+
+---
+
+## Custom Base58 implementation
+
+Implement `Cyvax\Contracts\Base58Interface` to replace the bundled Base58 encoder/decoder.
+
+```php
+namespace Cyvax\Contracts;
+
+interface Base58Interface
+{
+    public function encode(string $data): string;
+    public function decode(string $data): string; // throws PrivatebinException on invalid input
+}
+```
+
+### Example: using tuupola/base58
+
+```php
+use Cyvax\Contracts\Base58Interface;
+use Cyvax\Exceptions\PrivatebinException;
+use Tuupola\Base58 as TuupolaBase58;
+
+class TuupolaBase58Adapter implements Base58Interface
+{
+    private $base58;
+
+    public function __construct()
+    {
+        $this->base58 = new TuupolaBase58(['characters' => TuupolaBase58::BITCOIN]);
+    }
+
+    public function encode(string $data): string
+    {
+        return $this->base58->encode($data);
+    }
+
+    public function decode(string $data): string
+    {
+        try {
+            return $this->base58->decode($data);
+        } catch (\Exception $e) {
+            throw new PrivatebinException('Base58 decode failed: ' . $e->getMessage(), 0, $e);
+        }
+    }
+}
+```
+
+Inject it via `AesEncryptor`:
+
+```php
+use Cyvax\Clients\Privatebin;
+use Cyvax\Internal\AesEncryptor;
+
+$client = new Privatebin([], null, new AesEncryptor(new TuupolaBase58Adapter()));
+```
